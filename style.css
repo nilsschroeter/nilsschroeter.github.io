@@ -74,7 +74,6 @@ section.p{padding-block:clamp(52px,7vw,88px)}section.p+section.p{border-top:1px 
 .tech{font-weight:600}
 ul{margin:0;padding-left:1.1em;display:grid;gap:8px;max-width:64ch}
 .gas{background:var(--slab);color:#fff;padding:clamp(22px,3vw,36px);display:grid;gap:22px}
-.sq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.sq i{aspect-ratio:1;background:var(--stop)}.sq i.ok{background:none;box-shadow:inset 0 0 0 2px #fff}
 .gas b{font:700 clamp(28px,3.4vw,40px)/1.1 "Barlow Semi Condensed",sans-serif}
 .gas p+p{color:#c5d3d8}
 .bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4.2em;gap:12px;align-items:center}
