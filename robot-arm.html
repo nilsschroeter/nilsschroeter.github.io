@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LLM-controlled robot arm with a safety board | Nils Schröter</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Simulation of an SO-101 robot arm controlled by a large language model through a safety board. Python, MuJoCo and Model Context Protocol, by Nils Schröter.">
+<link rel="canonical" href="https://nilsschroeter.github.io/robot-arm.html">
+<meta property="og:title" content="LLM-controlled robot arm with a safety board"><meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head><body class="sub">
+<header class="hero"><div class="wrap"><nav aria-label="Main"><a href="index.html">Nils Schröter</a><a href="index.html#work">Experience</a><a href="index.html#sentinel">Projects</a><a href="#contact">Contact</a></nav></div></header>
+<main><p class="wrap back"><a href="index.html#robot-arm">All projects</a></p>
+<section class="p" id="robot-arm"><div class="wrap two"><figure class="pic"><img src="robot-arm.jpg" width="1200" height="1000" alt="Simulated yellow robot arm on a workbench with coloured cubes, surrounded by a red protective field and a yellow warning field"></figure><div class="txt">
+<h1>A robot arm that an LLM controls, but not alone</h1>
+<p>A language model moves an SO-101 robot arm in simulation. A separate safety board checks every command before anything moves, and it does not trust the model.</p>
+<ul><li>Checks joint limits, keep-out zones along the whole path, speed and the distance to people.</li><li>Keeps watching at 100 Hz during motion for collisions, grip force and motor temperature.</li><li>The AI can trigger the emergency stop but cannot reset it.</li></ul>
+<p>All 26 red-team cases behave as expected. They were written together with the board, so they are a regression test and not an independent assessment.</p>
+<p class="tech">Python, MuJoCo, Model Context Protocol, inverse kinematics</p>
+<p><a href="https://github.com/nilstum/machine-safety-simulations">Code on GitHub</a>, developed with an AI coding assistant</p></div></div></section>
+<section class="p"><div class="wrap two"><div class="txt"><h2>How people are detected</h2><p>Two simulated laser scanners measure distances at leg height. The board uses only these raw distances, never the true position of the simulated worker. If scanner data is missing, that counts as a person.</p><p>The protective distance follows a simplified form of the ISO 13855 formula and comes to about 1.6 m. In the warning field, up to 2.4 m, the arm moves at 30 % speed.</p></div><div class="txt"><h2>What it does not show</h2><p>This is a simulation only. No hardware was tested, and nothing here is a certified safety function. The motor and thermal models are rough estimates at datasheet level.</p></div></div></section></main>
+<footer id="contact"><div class="wrap"><h2>Let's talk about AI, robotics or a company worth building</h2><p class="lead">I am interested in strategy consulting and open to founding with people who want to bring AI into physical products.</p><div class="go"><a href="https://www.linkedin.com/in/nils-schr%C3%B6ter-1565b0246/">Message me on LinkedIn</a><a href="https://github.com/nilstum">GitHub</a></div></div></footer></body></html>

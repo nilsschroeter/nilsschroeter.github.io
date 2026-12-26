@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Condition monitoring for an old press | Nils Schröter</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Simulation of a retrofit sensor box that diagnoses faults on an eccentric press without a data interface. State estimation in Python by Nils Schröter.">
+<link rel="canonical" href="https://nilsschroeter.github.io/press-monitoring.html">
+<meta property="og:title" content="Condition monitoring for an old press"><meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head><body class="sub">
+<header class="hero"><div class="wrap"><nav aria-label="Main"><a href="index.html">Nils Schröter</a><a href="index.html#work">Experience</a><a href="index.html#sentinel">Projects</a><a href="#contact">Contact</a></nav></div></header>
+<main><p class="wrap back"><a href="index.html#press">All projects</a></p>
+<section class="p" id="press"><div class="wrap two"><div class="txt">
+<h1>Reading an old press from the outside</h1>
+<p>Many older machines have no data interface. This simulation tests whether a box with add-on sensors can tell what an eccentric press is doing, from motor current, vibration, air pressure and the signal lamp.</p>
+<h3>Correct diagnosis by fault</h3><div class="bars" id="bars"><div>Material jam<span style="width:100%"></span><b>100 %</b></div><div>Overload<span style="width:100%"></span><b>100 %</b></div><div>Low air pressure<span style="width:98.8%"></span><b>98.8 %</b></div><div>Material empty<span style="width:92.2%"></span><b>92.2 %</b></div><div>Slipping belt<span style="width:85%"></span><b>85 %</b></div></div>
+<p class="small">300 simulated shifts of 8 hours. The box is not a safety device: it noticed a bypassed door switch in only 15.9 % of the affected four-hour blocks, or 51.4 % with an added radar.</p>
+<p class="tech">Python, NumPy, state estimation, Monte Carlo simulation</p></div>
+<figure class="pic"><img src="press.jpg" alt="Simulated green eccentric press with a worker reaching into the marked danger zone and a retrofit box on the side"></figure></div></section>
+<section class="p"><div class="wrap two"><div class="txt"><h2>How it learns the machine</h2><p>The box takes its reference values from the first 120 strokes. After that it compares every stroke with them and gives a reason for each estimate, for example that the feed current rose above 1.4 times its reference.</p></div><div class="txt"><h2>Limits</h2><p>The press physics is simplified and was not calibrated on a real machine. The thresholds were tuned on the simulation, so the accuracy is an upper bound. The box produced 0.64 false fault messages per shift.</p><p><a href="https://github.com/nilstum/machine-safety-simulations">Code on GitHub</a>, developed with an AI coding assistant</p></div></div></section></main>
+<footer id="contact"><div class="wrap"><h2>Let's talk about AI, robotics or a company worth building</h2><p class="lead">I am interested in strategy consulting and open to founding with people who want to bring AI into physical products.</p><div class="go"><a href="https://www.linkedin.com/in/nils-schr%C3%B6ter-1565b0246/">Message me on LinkedIn</a><a href="https://github.com/nilstum">GitHub</a></div></div></footer></body></html>
